@@ -6,24 +6,29 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 @Entity
+@Table(name = "employees")
 public class Employee {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int empId;
-    @Column(nullable = false)
+    private Long empId;
+    @Column(name = "email", nullable = false)
     private String email;
-    @Column(nullable = false)
+    @Column(name = "emp_name", nullable = false)
     private String empName;
-    @Column(nullable = false)
+    @Column(name = "phoneNo", nullable = false)
     private long phoneNo;
+    @Column(name = "DOB")
     private LocalDateTime DOB;
+    @Column(name = "Gender")
     private String gender;
-    @Column(nullable = false)
+    @Column(name = "join_Date",nullable = false)
     private LocalDateTime joinDate;
+    @Column(name = "Salary")
     private long salary;
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(name="Status",nullable = false)
     private EmployeeStatus status = EmployeeStatus.ACTIVE;
+    @Column(name = "Address")
     private String address;
     @OneToOne
     @JoinColumn(name = "user_id")
@@ -41,11 +46,11 @@ public class Employee {
         this.email = email;
     }
 
-    public int getEmpId() {
+    public Long getEmpId() {
         return empId;
     }
 
-    public void setEmpId(int empId) {
+    public void setEmpId(Long empId) {
         this.empId = empId;
     }
 

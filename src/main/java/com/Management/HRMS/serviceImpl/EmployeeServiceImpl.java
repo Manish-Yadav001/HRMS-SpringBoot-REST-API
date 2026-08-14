@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
+
 @Service
 public class EmployeeServiceImpl implements EmployeeService {
     private final EmployeeRepository employeeRepository;
@@ -60,7 +61,7 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
-    public EmployeeResponse getById(int id) {
+    public EmployeeResponse getById(Long id) {
         Optional<Employee> empExist = employeeRepository.findById(id);
         if (empExist.isEmpty()) {
             throw new GlobalException.ResourceNotFoundException(
@@ -72,7 +73,7 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
-    public void terminateEmp(int id) {
+    public void terminateEmp(Long id) {
         Employee employee = employeeRepository.findById(id).orElseThrow(() ->
                 new GlobalException.ResourceNotFoundException(
                         "Employee not found with this id: "
@@ -83,20 +84,20 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
-    public List<EmployeeResponse> getEmpByDepartment(int depId) {
+    public List<EmployeeResponse> getEmpByDepartment(Long depId) {
         departmentRepository.findById(depId).orElseThrow(() ->
                 new GlobalException.ResourceNotFoundException(
                         "Department not found with this id: "
                                 + depId
                 ));
-                List<Employee>employees=employeeRepository.findByDepartment_DepId(depId);
+        List<Employee> employees = employeeRepository.findByDepartment_DepId(depId);
         return employees.stream()
                 .map(employeeMapper::toResponse)
                 .toList();
     }
 
     @Override
-    public EmployeeResponse updateEmployee(int id,EmployeeRequest request) {
+    public EmployeeResponse updateEmployee(Long id, EmployeeRequest request) {
         Employee employee =
                 employeeRepository.findById(id)
                         .orElseThrow(() ->

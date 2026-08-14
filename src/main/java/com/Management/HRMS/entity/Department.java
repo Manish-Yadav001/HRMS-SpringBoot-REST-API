@@ -6,10 +6,15 @@ import jakarta.persistence.*;
 import java.util.List;
 
 @Entity
+@Table(name ="department")
 public class Department {
     @Id
-    private int depId;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "department_id")
+    private Long depId;
+    @Column(name = "department_name")
     private String depName;
+    @Column(name = "description")
     private String description;
 
     @OneToMany(mappedBy = "department")
@@ -25,11 +30,11 @@ public class Department {
         this.employees = employees;
     }
 
-    public int getDepId() {
+    public Long getDepId() {
         return depId;
     }
 
-    public void setDepId(int depId) {
+    public void setDepId(Long depId) {
         this.depId = depId;
     }
 

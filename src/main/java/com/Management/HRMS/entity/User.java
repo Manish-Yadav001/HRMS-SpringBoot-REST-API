@@ -4,11 +4,13 @@ import com.Management.HRMS.enums.Role;
 import jakarta.persistence.*;
 
 @Entity
+@Table(name = "users")
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int userId;
-    @Column(name = "email",nullable = false)
+    @Column(name = "user_id")
+    private Long userId;
+    @Column(name = "user_email",nullable = false)
    private String userEmail;
     @Column(name = "password",nullable = false)
    private String password;
@@ -16,11 +18,11 @@ public class User {
     @Column(name = "role",nullable = false)
    private Role role;
 
-    public int getUserId() {
+    public Long getUserId() {
         return userId;
     }
 
-    public void setUserId(int userId) {
+    public void setUserId(Long userId) {
         this.userId = userId;
     }
 

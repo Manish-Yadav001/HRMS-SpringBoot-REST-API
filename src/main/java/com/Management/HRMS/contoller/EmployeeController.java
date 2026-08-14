@@ -40,7 +40,7 @@ public class EmployeeController {
 
     @GetMapping("/getEmpById/{id}")
     public ResponseEntity<EmployeeResponse> getById(
-            @PathVariable int id) {
+            @PathVariable Long id) {
 
         return ResponseEntity.ok(
                 employeeService.getById(id)
@@ -51,7 +51,7 @@ public class EmployeeController {
     @PutMapping("updateEmployee/{id}")
     public ResponseEntity<EmployeeResponse>
     updateEmployee(
-            @PathVariable int id,
+            @PathVariable Long id,
             @RequestBody EmployeeRequest request) {
 
         return ResponseEntity.ok(
@@ -65,7 +65,7 @@ public class EmployeeController {
 
     @DeleteMapping("employeeTerminate/{id}")
     public ResponseEntity<Void> deleteEmployee(
-            @PathVariable int id) {
+            @PathVariable Long id) {
 
         employeeService.terminateEmp(id);
 
@@ -73,10 +73,10 @@ public class EmployeeController {
     }
 
 
-    @GetMapping("/EmpBydepartment/{departmentId}")
+    @GetMapping("/empBydepartment/{departmentId}")
     public ResponseEntity<List<EmployeeResponse>>
     getEmployeesByDepartment(
-            @PathVariable int departmentId) {
+            @PathVariable Long departmentId) {
 
         return ResponseEntity.ok(
                 employeeService

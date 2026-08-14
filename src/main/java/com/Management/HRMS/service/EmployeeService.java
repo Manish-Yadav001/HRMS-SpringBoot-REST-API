@@ -9,8 +9,8 @@ import java.util.List;
 public interface EmployeeService {
     EmployeeResponse createEmployee(EmployeeRequest request);
     List<EmployeeResponse> getAllEmployee();
-    EmployeeResponse getById(int id);
-    void terminateEmp(int id);
-    List<EmployeeResponse> getEmpByDepartment(int depId);
-    EmployeeResponse updateEmployee(int id,EmployeeRequest request);
+    EmployeeResponse getById(Long id);
+    void terminateEmp(Long id);
+    List<EmployeeResponse> getEmpByDepartment(Long depId);
+    EmployeeResponse updateEmployee(Long id,EmployeeRequest request);
 }

@@ -5,7 +5,7 @@ import com.Management.HRMS.enums.EmployeeStatus;
 import java.time.LocalDateTime;
 
 public class EmployeeResponse {
-    private int empId;
+    private Long empId;
     private String email;
     private String empName;
     private long phoneNo;
@@ -19,11 +19,11 @@ public class EmployeeResponse {
     private Integer departmentId;
     private String departmentName;
 
-    public int getEmpId() {
+    public Long getEmpId() {
         return empId;
     }
 
-    public void setEmpId(int empId) {
+    public void setEmpId(Long empId) {
         this.empId = empId;
     }
 

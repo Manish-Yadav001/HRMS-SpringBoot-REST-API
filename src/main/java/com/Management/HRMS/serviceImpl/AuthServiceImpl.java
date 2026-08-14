@@ -11,7 +11,6 @@ import com.Management.HRMS.jwt.JwtUtils;
 import com.Management.HRMS.repository.EmployeeRepository;
 import com.Management.HRMS.repository.UserRepository;
 import com.Management.HRMS.service.AuthService;
-import org.apache.coyote.BadRequestException;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -19,7 +18,6 @@ import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -30,16 +28,16 @@ public class AuthServiceImpl implements AuthService {
     private final JwtUtils jwtUtils;
     private final EmployeeRepository employeeRepository;
     private final UserRepository userRepository;
-    private PasswordEncoder passwordEncoder;
-    private BCryptPasswordEncoder encode = new BCryptPasswordEncoder(10);
+    private final PasswordEncoder passwordEncoder;
 
-    public AuthServiceImpl(AuthenticationManager authenticationManager, JwtUtils jwtUtils, EmployeeRepository employeeRepository, UserRepository userRepository, PasswordEncoder passwordEncoder, BCryptPasswordEncoder encode) {
+    public AuthServiceImpl(AuthenticationManager authenticationManager, JwtUtils jwtUtils,
+                           EmployeeRepository employeeRepository, UserRepository userRepository,
+                           PasswordEncoder passwordEncoder) {
         this.authenticationManager = authenticationManager;
         this.jwtUtils = jwtUtils;
         this.employeeRepository = employeeRepository;
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
-        this.encode = encode;
     }
 
     @Override

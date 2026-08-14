@@ -1,4 +1,4 @@
-package com.Management.HRMS.configuration;
+package com.Management.HRMS.Configuration;
 
 
 import com.Management.HRMS.entity.User;
@@ -7,6 +7,7 @@ import com.Management.HRMS.jwt.AuthEntryPointJwt;
 import com.Management.HRMS.jwt.AuthTokenFilter;
 import com.Management.HRMS.jwt.MyUserDetailsService;
 import com.Management.HRMS.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -24,11 +25,16 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 
 @Configuration
 @EnableWebSecurity
-public class Config {
+public class SecurityConfig {
     private final AuthEntryPointJwt unauthorizedHandler;
     private final MyUserDetailsService myUserDetailsServices;
 
-    public Config(AuthEntryPointJwt unauthorizedHandler, MyUserDetailsService myUserDetailsServices) {
+    @Value("${app.admin.email}")
+    private String adminEmailProperty;
+
+    @Value("${app.admin.password}")
+    private String adminPasswordProperty;
+    public SecurityConfig(AuthEntryPointJwt unauthorizedHandler,  MyUserDetailsService myUserDetailsServices) {
         this.unauthorizedHandler = unauthorizedHandler;
         this.myUserDetailsServices = myUserDetailsServices;
     }
@@ -47,14 +53,32 @@ public class Config {
 
         http.authorizeHttpRequests(request -> request
 
-                        .requestMatchers("/registerUser", "/signin"
-                                ,"/error").permitAll()
+                        .requestMatchers("/login", "/register", "/error").permitAll()
 
-                        .requestMatchers("/registerAdmin","/deleteUser/{userId}","/getAllUser",
-                                "/addProduct","/deleteProduct/{id}","/updateProduct/{name}").hasRole("ADMIN")
+                        .requestMatchers(
+                                "/createEmployee",
+                                "/getEmpById/**",
+                                "/getAllEmployee",
+                                "/updateEmployee/**",
+                                "/employeeTerminate/**",
+                                "/empBydepartment/**",
+                                "/createDepartment",
+                                "/getAllDepartment",
+                                "/getDepartmentById/**",
+                                "/updateDepartment/**",
+                                "/deleteDepartment/**"
+                        ).hasAnyRole("ADMIN")
 
-                        .requestMatchers("/placeOrder","/getOrderDetails/{id}",
-                                "/userOrderDetails/{id}","/cancelOrder/{id}","/getAllProducts").hasAnyRole("ADMIN","USER")
+                        .requestMatchers(
+                                "/createEmployee",
+                                "/getEmpById/**",
+                                "/getAllEmployee",
+                                "/updateEmployee/**",
+                                "/employeeTerminate/**",
+                                "/empBydepartment/**",
+                                "/getAllDepartment",
+                                "/getDepartmentById/**"
+                        ).hasAnyRole("HR")
 
                         .anyRequest().authenticated())
                 .sessionManagement(
@@ -87,19 +111,20 @@ public class Config {
         provider.setPasswordEncoder(new BCryptPasswordEncoder(10));
         return provider;
     }
-//    @Bean
-//    public CommandLineRunner initAdmin(UserRepository userRepo, PasswordEncoder passwordEncoder) {
-//        return args -> {
-//            String adminEmail = "manish@gmail.com";
-//            if (userRepo.findByUserEmail(adminEmail)) {
-//                User admin = new User();
-//                admin.setUserEmail(adminEmail);
-//                admin.setPassword(passwordEncoder.encode("manish@123"));
-//                admin.setRole(Role.ADMIN);
-//
-//                userRepo.save(admin);
-//                System.out.println(">>> DEFAULT ADMIN CREATED <<<");
-//            }
-//        };
-//    }
-}
+    @Bean
+    public CommandLineRunner initAdmin(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+        return args -> {
+            String adminEmail = adminEmailProperty;
+            if (userRepository.findByUserEmail(adminEmail) == null) {
+                User admin = new User();
+                admin.setUserEmail(adminEmail);
+                admin.setPassword(passwordEncoder.encode(adminPasswordProperty));
+                admin.setRole(Role.ADMIN);
+
+                userRepository.save(admin);
+                System.out.println(">>> DEFAULT ADMIN CREATED <<<");
+            }
+        };
+    }
+    }
+

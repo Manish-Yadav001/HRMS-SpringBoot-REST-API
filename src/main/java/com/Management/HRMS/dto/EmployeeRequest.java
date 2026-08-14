@@ -12,7 +12,6 @@ public class EmployeeRequest {
     private long salary;
     private String address;
 
-    private int userId;
     private int departmentId;
 
     public String getEmail() {
@@ -79,15 +78,7 @@ public class EmployeeRequest {
         this.address = address;
     }
 
-    public int getUserId() {
-        return userId;
-    }
-
-    public void setUserId(int userId) {
-        this.userId = userId;
-    }
-
-    public int getDepartmentId() {
+    public long getDepartmentId() {
         return departmentId;
     }
 
