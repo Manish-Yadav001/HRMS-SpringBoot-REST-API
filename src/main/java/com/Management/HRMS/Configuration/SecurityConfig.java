@@ -80,7 +80,14 @@ public class SecurityConfig {
                                 "/getDepartmentById/**"
                         ).hasAnyRole("HR")
 
+                        .requestMatchers("/checkIn/**",
+                                "/checkOut/**")
+                        .hasAnyRole("EMPLOYEE", "MANAGER", "HR", "ADMIN")
+
+                        .requestMatchers("/monthlyAttendance/**")
+                        .hasAnyRole("EMPLOYEE", "MANAGER", "HR", "ADMIN")
                         .anyRequest().authenticated())
+
                 .sessionManagement(
                         session ->
                                 session.sessionCreationPolicy(
