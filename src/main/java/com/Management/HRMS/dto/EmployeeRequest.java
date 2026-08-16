@@ -11,8 +11,8 @@ public class EmployeeRequest {
     private LocalDateTime joinDate;
     private long salary;
     private String address;
-
-    private int departmentId;
+    private Long managerId;
+    private Long departmentId;
 
     public String getEmail() {
         return email;
@@ -78,11 +78,19 @@ public class EmployeeRequest {
         this.address = address;
     }
 
-    public long getDepartmentId() {
+    public Long getManagerId() {
+        return managerId;
+    }
+
+    public void setManagerId(Long managerId) {
+        this.managerId = managerId;
+    }
+
+    public Long getDepartmentId() {
         return departmentId;
     }
 
-    public void setDepartmentId(int departmentId) {
+    public void setDepartmentId(Long departmentId) {
         this.departmentId = departmentId;
     }
 }

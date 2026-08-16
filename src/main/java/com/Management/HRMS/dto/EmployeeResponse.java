@@ -18,6 +18,15 @@ public class EmployeeResponse {
 
     private Integer departmentId;
     private String departmentName;
+    private String managerName;
+
+    public String getManagerName() {
+        return managerName;
+    }
+
+    public void setManagerName(String managerName) {
+        this.managerName = managerName;
+    }
 
     public Long getEmpId() {
         return empId;

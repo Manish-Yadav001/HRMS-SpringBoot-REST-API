@@ -4,14 +4,17 @@ import com.Management.HRMS.dto.EmployeeRequest;
 import com.Management.HRMS.dto.EmployeeResponse;
 import com.Management.HRMS.entity.Department;
 import com.Management.HRMS.entity.Employee;
+import com.Management.HRMS.entity.LeaveBalance;
 import com.Management.HRMS.enums.EmployeeStatus;
 import com.Management.HRMS.exceptions.GlobalException;
 import com.Management.HRMS.mapper.EmployeeMapper;
 import com.Management.HRMS.repository.DepartmentRepository;
 import com.Management.HRMS.repository.EmployeeRepository;
+import com.Management.HRMS.repository.LeaveBalanceRepository;
 import com.Management.HRMS.service.EmployeeService;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -20,13 +23,14 @@ public class EmployeeServiceImpl implements EmployeeService {
     private final EmployeeRepository employeeRepository;
     private final DepartmentRepository departmentRepository;
     private final EmployeeMapper employeeMapper;
-
+private final LeaveBalanceRepository leaveBalanceRepository;
     public EmployeeServiceImpl(
             EmployeeRepository employeeRepository, DepartmentRepository departmentRepository,
-            EmployeeMapper employeeMapper) {
+            EmployeeMapper employeeMapper,LeaveBalanceRepository leaveBalanceRepository) {
         this.employeeRepository = employeeRepository;
         this.departmentRepository = departmentRepository;
         this.employeeMapper = employeeMapper;
+        this.leaveBalanceRepository = leaveBalanceRepository;
     }
 
     @Override
@@ -44,10 +48,25 @@ public class EmployeeServiceImpl implements EmployeeService {
                                         "Department not found with id: "
                                                 + request.getDepartmentId()
                                 ));
+
         Employee employee = employeeMapper.toEntity(request);
+
+        if (request.getManagerId() != null) {
+            Employee manager = employeeRepository.findById(request.getManagerId())
+                    .orElseThrow(() -> new GlobalException.ResourceNotFoundException(
+                            "Manager not found with id: " + request.getManagerId()));
+            employee.setManager(manager);
+        }
         employee.setDepartment(department);
         employee.setStatus(EmployeeStatus.ACTIVE);
         Employee savedEmployee = employeeRepository.save(employee);
+        LeaveBalance leaveBalance = new LeaveBalance();
+        leaveBalance.setEmployee(savedEmployee);
+        leaveBalance.setYear(LocalDate.now().getYear());
+        leaveBalance.setCasualLeave(12);
+        leaveBalance.setSickLeave(10);
+        leaveBalance.setPaidLeave(15);
+        leaveBalanceRepository.save(leaveBalance);
         return employeeMapper.toResponse(savedEmployee);
     }
 
@@ -106,6 +125,12 @@ public class EmployeeServiceImpl implements EmployeeService {
                                                 + id
                                 )
                         );
+        if (request.getManagerId() != null) {
+            Employee manager = employeeRepository.findById(request.getManagerId())
+                    .orElseThrow(() -> new GlobalException.ResourceNotFoundException(
+                            "Manager not found with id: " + request.getManagerId()));
+            employee.setManager(manager);
+        }
         employee.setEmail(request.getEmail());
         employee.setEmpName(request.getEmpName());
         employee.setPhoneNo(request.getPhoneNo());
@@ -126,7 +151,6 @@ public class EmployeeServiceImpl implements EmployeeService {
                 );
 
         employee.setDepartment(department);
-
         Employee updatedEmployee =
                 employeeRepository.save(employee);
 

@@ -66,7 +66,8 @@ public class SecurityConfig {
                                 "/getAllDepartment",
                                 "/getDepartmentById/**",
                                 "/updateDepartment/**",
-                                "/deleteDepartment/**"
+                                "/deleteDepartment/**",
+                                "/updateRole/**"
                         ).hasAnyRole("ADMIN")
 
                         .requestMatchers(
@@ -86,6 +87,15 @@ public class SecurityConfig {
 
                         .requestMatchers("/monthlyAttendance/**")
                         .hasAnyRole("EMPLOYEE", "MANAGER", "HR", "ADMIN")
+                        .requestMatchers("/leaves/apply/**").hasAnyRole("EMPLOYEE", "MANAGER", "HR", "ADMIN")
+                        .requestMatchers("/leaves/*/manager-approve/**",
+                                "/pendingApprovals/{managerId}").hasRole("MANAGER")
+                        .requestMatchers("/leaves/*/hr-approve/**"
+                                ,"/leaves/{leaveId}/hrApprove/{hrId}").hasRole("HR")
+                        .requestMatchers("/leaves/*/reject").hasAnyRole("MANAGER", "HR")
+                        .requestMatchers("/leaves/history/**",
+                                "/leaveHistory/{employeeId}").hasAnyRole("EMPLOYEE", "MANAGER", "HR", "ADMIN")
+                        .requestMatchers("/leaves/pending-approvals/**").hasRole("MANAGER")
                         .anyRequest().authenticated())
 
                 .sessionManagement(

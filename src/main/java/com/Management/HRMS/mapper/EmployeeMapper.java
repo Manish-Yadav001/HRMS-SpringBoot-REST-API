@@ -22,6 +22,9 @@ public class EmployeeMapper {
     }
     public EmployeeResponse toResponse(Employee employee){
         EmployeeResponse response=new EmployeeResponse();
+        if (employee.getManager() != null) {
+            response.setManagerName(employee.getManager().getEmpName());
+        }
         response.setEmpId(employee.getEmpId());
         response.setEmail(employee.getEmail());
         response.setEmpName(employee.getEmpName());

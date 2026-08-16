@@ -21,6 +21,8 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 
 @Service
 public class AuthServiceImpl implements AuthService {
@@ -85,5 +87,19 @@ public class AuthServiceImpl implements AuthService {
                 .orElse(null);
 
         return new LoginResponse(jwtToken, userDetails.getUsername(), role);
+    }
+
+    @Override
+    public void changeUserRole(Long userId, Role newRole) {
+        Optional<User> existUser=userRepository.findById(userId);
+        if(existUser.isEmpty()){
+            throw new GlobalException
+                    .ResourceNotFoundException(
+                            "User doesn't exist with this ID: "
+                                    +userId);
+        }
+        User user=existUser.get();
+        user.setRole(newRole);
+        userRepository.save(user);
     }
 }
