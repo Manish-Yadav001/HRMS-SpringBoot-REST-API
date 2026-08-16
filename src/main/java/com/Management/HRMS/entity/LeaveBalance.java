@@ -16,13 +16,13 @@ public class LeaveBalance {
     @JoinColumn(name = "employee_id", nullable = false)
     private Employee employee;
 
-    @Column(nullable = false)
+    @Column(name = "year", nullable = false)
     private Integer year;
-
+    @Column(name = "casual_leave")
     private Integer casualLeave;
-
+    @Column(name = "sick_leave")
     private Integer sickLeave;
-
+    @Column(name = "paid_leave")
     private Integer paidLeave;
 
     public Long getId() {

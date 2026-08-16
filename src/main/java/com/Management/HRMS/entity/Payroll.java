@@ -13,10 +13,6 @@
 //
 //@Entity
 //@Table(name = "payroll")
-//@Getter
-//@Setter
-//@NoArgsConstructor
-//@AllArgsConstructor
 //public class Payroll {
 //
 //    @Id
