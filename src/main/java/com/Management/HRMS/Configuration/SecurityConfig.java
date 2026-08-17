@@ -96,6 +96,10 @@ public class SecurityConfig {
                         .requestMatchers("/leaves/history/**",
                                 "/leaveHistory/{employeeId}").hasAnyRole("EMPLOYEE", "MANAGER", "HR", "ADMIN")
                         .requestMatchers("/leaves/pending-approvals/**").hasRole("MANAGER")
+                        .requestMatchers("/payroll/generate/**").hasRole("ADMIN")
+                        .requestMatchers("/payroll/payslip/**", "/payroll/history/**")
+                        .hasAnyRole("EMPLOYEE", "MANAGER", "HR", "ADMIN")
+
                         .anyRequest().authenticated())
 
                 .sessionManagement(
