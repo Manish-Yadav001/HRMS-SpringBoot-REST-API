@@ -7,7 +7,7 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 import java.util.Optional;
 @Repository
-public interface PayrollRepository extends JpaRepository<Payroll,Integer> {
+public interface PayrollRepository extends JpaRepository<Payroll,Long> {
     Optional<Payroll> findByEmployee_EmpIdAndMonthAndYear(Long empId, Integer month, Integer year);
     List<Payroll> findByEmployee_EmpId(Long empId);
 }

@@ -56,46 +56,27 @@ public class SecurityConfig {
                         .requestMatchers("/login", "/register", "/error").permitAll()
 
                         .requestMatchers(
-                                "/createEmployee",
-                                "/getEmpById/**",
-                                "/getAllEmployee",
-                                "/updateEmployee/**",
-                                "/employeeTerminate/**",
-                                "/empBydepartment/**",
-                                "/createDepartment",
-                                "/getAllDepartment",
-                                "/getDepartmentById/**",
-                                "/updateDepartment/**",
-                                "/deleteDepartment/**",
-                                "/updateRole/**"
-                        ).hasAnyRole("ADMIN")
+                                "/createEmployee", "/getEmpById/**", "/getAllEmployee",
+                                "/updateEmployee/**", "/employeeTerminate/**", "/empBydepartment/**",
+                                "/createDepartment", "/getAllDepartment", "/getDepartmentById/**",
+                                "/updateDepartment/**", "/deleteDepartment/**", "/updateRole/**"
+                        ).hasRole("ADMIN")
 
                         .requestMatchers(
-                                "/createEmployee",
-                                "/getEmpById/**",
-                                "/getAllEmployee",
-                                "/updateEmployee/**",
-                                "/employeeTerminate/**",
-                                "/empBydepartment/**",
-                                "/getAllDepartment",
-                                "/getDepartmentById/**"
-                        ).hasAnyRole("HR")
+                                "/createEmployee", "/getEmpById/**", "/getAllEmployee",
+                                "/updateEmployee/**", "/employeeTerminate/**", "/empBydepartment/**",
+                                "/getAllDepartment", "/getDepartmentById/**"
+                        ).hasRole("HR")
 
-                        .requestMatchers("/checkIn/**",
-                                "/checkOut/**")
+                        .requestMatchers("/checkIn/**", "/checkOut/**", "/monthlyAttendance/**")
                         .hasAnyRole("EMPLOYEE", "MANAGER", "HR", "ADMIN")
 
-                        .requestMatchers("/monthlyAttendance/**")
-                        .hasAnyRole("EMPLOYEE", "MANAGER", "HR", "ADMIN")
-                        .requestMatchers("/leaves/apply/**").hasAnyRole("EMPLOYEE", "MANAGER", "HR", "ADMIN")
-                        .requestMatchers("/leaves/*/manager-approve/**",
-                                "/pendingApprovals/{managerId}").hasRole("MANAGER")
-                        .requestMatchers("/leaves/*/hr-approve/**"
-                                ,"/leaves/{leaveId}/hrApprove/{hrId}").hasRole("HR")
-                        .requestMatchers("/leaves/*/reject").hasAnyRole("MANAGER", "HR")
-                        .requestMatchers("/leaves/history/**",
-                                "/leaveHistory/{employeeId}").hasAnyRole("EMPLOYEE", "MANAGER", "HR", "ADMIN")
-                        .requestMatchers("/leaves/pending-approvals/**").hasRole("MANAGER")
+                        .requestMatchers("/applyLeave/**").hasAnyRole("EMPLOYEE", "MANAGER", "HR", "ADMIN")
+                        .requestMatchers("/leaves/*/managerApprove/**", "/pendingApprovals/**").hasRole("MANAGER")
+                        .requestMatchers("/leaves/*/hrApprove/**").hasRole("HR")
+                        .requestMatchers("/rejectLeave/**").hasAnyRole("MANAGER", "HR")
+                        .requestMatchers("/leaveHistory/**").hasAnyRole("EMPLOYEE", "MANAGER", "HR", "ADMIN")
+
                         .requestMatchers("/payroll/generate/**").hasRole("ADMIN")
                         .requestMatchers("/payroll/payslip/**", "/payroll/history/**")
                         .hasAnyRole("EMPLOYEE", "MANAGER", "HR", "ADMIN")
