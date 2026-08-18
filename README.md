@@ -459,6 +459,108 @@ GET /payroll/history/{employeeId}
 5. Add the token to Postman's Authorization tab (`Bearer Token`) for all further requests
 6. Test Attendance, Leave, and Payroll flows using this setup
 
+## Database Schema
+
+The project uses 7 main tables. Since `spring.jpa.hibernate.ddl-auto=update` is set, Hibernate creates all tables automatically when the app runs - you don't need to run this manually. This is just here for reference.
+
+\```sql
+CREATE DATABASE IF NOT EXISTS hrms_db;
+USE hrms_db;
+
+-- 1. USERS
+CREATE TABLE users (
+user_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+user_email VARCHAR(150) NOT NULL UNIQUE,
+password VARCHAR(255) NOT NULL,
+role VARCHAR(20) NOT NULL
+);
+
+-- 2. DEPARTMENT
+CREATE TABLE department (
+department_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+department_name VARCHAR(100) NOT NULL UNIQUE,
+description VARCHAR(255)
+);
+
+-- 3. EMPLOYEES
+CREATE TABLE employees (
+emp_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+email VARCHAR(150) NOT NULL,
+emp_name VARCHAR(100) NOT NULL,
+phoneNo BIGINT NOT NULL,
+DOB DATETIME,
+Gender VARCHAR(10),
+join_Date DATETIME NOT NULL,
+Salary BIGINT,
+Status VARCHAR(20) NOT NULL DEFAULT 'ACTIVE',
+Address VARCHAR(255),
+user_id BIGINT,
+department_id BIGINT,
+manager_id BIGINT,
+CONSTRAINT fk_emp_user FOREIGN KEY (user_id) REFERENCES users(user_id),
+CONSTRAINT fk_emp_department FOREIGN KEY (department_id) REFERENCES department(department_id),
+CONSTRAINT fk_emp_manager FOREIGN KEY (manager_id) REFERENCES employees(emp_id)
+);
+
+-- 4. ATTENDANCES
+CREATE TABLE attendances (
+atd_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+attendance_date DATE,
+In_time TIME,
+Out_time TIME,
+work_Hr DOUBLE,
+status VARCHAR(20) NOT NULL,
+employee_id BIGINT NOT NULL,
+CONSTRAINT fk_attendance_employee FOREIGN KEY (employee_id) REFERENCES employees(emp_id)
+);
+
+-- 5. LEAVE_BALANCES
+CREATE TABLE leave_balances (
+id BIGINT AUTO_INCREMENT PRIMARY KEY,
+employee_id BIGINT NOT NULL,
+year INT NOT NULL,
+casual_leave INT,
+sick_leave INT,
+paid_leave INT,
+CONSTRAINT fk_balance_employee FOREIGN KEY (employee_id) REFERENCES employees(emp_id),
+CONSTRAINT uq_employee_year UNIQUE (employee_id, year)
+);
+
+-- 6. LEAVE_REQUESTS
+CREATE TABLE leave_requests (
+id BIGINT AUTO_INCREMENT PRIMARY KEY,
+employee_id BIGINT NOT NULL,
+leave_Type VARCHAR(20) NOT NULL,
+start_Date DATE NOT NULL,
+end_Date DATE NOT NULL,
+reason VARCHAR(255) NOT NULL,
+leave_Status VARCHAR(30) NOT NULL DEFAULT 'PENDING',
+approved_by BIGINT,
+approved_at DATETIME,
+rejection_reason VARCHAR(255),
+applied_on DATETIME,
+CONSTRAINT fk_leave_employee FOREIGN KEY (employee_id) REFERENCES employees(emp_id),
+CONSTRAINT fk_leave_approver FOREIGN KEY (approved_by) REFERENCES employees(emp_id)
+);
+
+-- 7. PAYROLL
+CREATE TABLE payroll (
+id BIGINT AUTO_INCREMENT PRIMARY KEY,
+employee_id BIGINT NOT NULL,
+month INT NOT NULL,
+year INT NOT NULL,
+basic_salary DECIMAL(10,2) NOT NULL,
+allowances DECIMAL(10,2) NOT NULL,
+deductions DECIMAL(10,2) NOT NULL,
+tax DECIMAL(10,2) NOT NULL,
+net_salary DECIMAL(10,2) NOT NULL,
+status VARCHAR(20) NOT NULL DEFAULT 'PENDING',
+generatedAt DATETIME,
+CONSTRAINT fk_payroll_employee FOREIGN KEY (employee_id) REFERENCES employees(emp_id),
+CONSTRAINT uq_employee_month_year UNIQUE (employee_id, month, year)
+);
+\```
+
 
 
 ## Built By
