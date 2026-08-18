@@ -48,7 +48,7 @@ public class EmployeeController {
     }
 
 
-    @PutMapping("updateEmployee/{id}")
+    @PutMapping("/updateEmployee/{id}")
     public ResponseEntity<EmployeeResponse>
     updateEmployee(
             @PathVariable Long id,
@@ -63,7 +63,7 @@ public class EmployeeController {
     }
 
 
-    @DeleteMapping("employeeTerminate/{id}")
+    @DeleteMapping("/employeeTerminate/{id}")
     public ResponseEntity<Void> deleteEmployee(
             @PathVariable Long id) {
 
