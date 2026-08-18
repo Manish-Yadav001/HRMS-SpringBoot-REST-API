@@ -152,6 +152,315 @@ CREATE DATABASE hrms_db;
 
 ---
 
+
+# HRMS - API Documentation
+
+This document lists all the REST APIs available in this project, along with the required headers and JSON request bodies. Use this as a reference while testing with Postman.
+
+**Base URL:** `http://localhost:8080`
+
+---
+
+## 🔐 AUTH APIs
+
+### 1. Register
+```
+POST /register
+```
+**Headers:** None required
+**Body (JSON):**
+```json
+{
+  "email": "rahul@company.com",
+  "password": "rahul@123"
+}
+```
+
+### 2. Login
+```
+POST /login
+```
+**Headers:** None required
+**Body (JSON):**
+```json
+{
+  "email": "rahul@company.com",
+  "password": "rahul@123"
+}
+```
+> The response contains a `jwtToken`. Save it — you'll need it for almost every other request.
+
+### 3. Change Role
+```
+PUT /updateRole/{userId}
+```
+**Headers:** `Authorization: Bearer <ADMIN token>`
+**Body (JSON):**
+```json
+{
+  "newRole": "MANAGER"
+}
+```
+
+---
+
+## 🏢 DEPARTMENT APIs
+
+### 4. Create Department
+```
+POST /createDepartment
+```
+**Headers:** `Authorization: Bearer <ADMIN token>`
+**Body (JSON):**
+```json
+{
+  "depName": "IT",
+  "description": "Handles all technical work"
+}
+```
+
+### 5. Get All Departments
+```
+GET /getAllDepartment
+```
+**Headers:** `Authorization: Bearer <ADMIN/HR token>`
+**Body:** None
+
+### 6. Get Department By Id
+```
+GET /getDepartmentById/{id}
+```
+**Headers:** `Authorization: Bearer <ADMIN/HR token>`
+**Body:** None
+
+### 7. Update Department
+```
+PUT /updateDepartment/{id}
+```
+**Headers:** `Authorization: Bearer <ADMIN token>`
+**Body (JSON):**
+```json
+{
+  "depName": "IT & Engineering",
+  "description": "Updated description"
+}
+```
+
+### 8. Delete Department
+```
+DELETE /deleteDepartment/{id}
+```
+**Headers:** `Authorization: Bearer <ADMIN token>`
+**Body:** None
+
+---
+
+## 👤 EMPLOYEE APIs
+
+### 9. Create Employee
+```
+POST /createEmployee
+```
+**Headers:** `Authorization: Bearer <ADMIN/HR token>`
+**Body (JSON):**
+```json
+{
+  "email": "rahul@company.com",
+  "empName": "Rahul Sharma",
+  "phoneNo": 9876543210,
+  "DOB": "1998-05-15T00:00:00",
+  "gender": "MALE",
+  "joinDate": "2026-08-14T00:00:00",
+  "salary": 45000,
+  "address": "Rewari, Haryana",
+  "departmentId": 1,
+  "managerId": null
+}
+```
+
+### 10. Get All Employees
+```
+GET /getAllEmployee
+```
+**Headers:** `Authorization: Bearer <ADMIN/HR token>`
+**Body:** None
+
+### 11. Get Employee By Id
+```
+GET /getEmpById/{id}
+```
+**Headers:** `Authorization: Bearer <ADMIN/HR token>`
+**Body:** None
+
+### 12. Update Employee
+```
+PUT /updateEmployee/{id}
+```
+**Headers:** `Authorization: Bearer <ADMIN/HR token>`
+**Body (JSON):**
+```json
+{
+  "email": "rahul@company.com",
+  "empName": "Rahul Sharma",
+  "phoneNo": 9876543210,
+  "DOB": "1998-05-15T00:00:00",
+  "gender": "MALE",
+  "joinDate": "2026-08-14T00:00:00",
+  "salary": 50000,
+  "address": "Updated Address",
+  "departmentId": 1,
+  "managerId": 2
+}
+```
+
+### 13. Terminate Employee
+```
+DELETE /employeeTerminate/{id}
+```
+**Headers:** `Authorization: Bearer <ADMIN/HR token>`
+**Body:** None
+
+### 14. Get Employees By Department
+```
+GET /empBydepartment/{departmentId}
+```
+**Headers:** `Authorization: Bearer <ADMIN/HR token>`
+**Body:** None
+
+---
+
+## 🕐 ATTENDANCE APIs
+
+### 15. Check In
+```
+POST /checkIn/{employeeId}
+```
+**Headers:** `Authorization: Bearer <any logged-in user's token>`
+**Body:** None
+
+### 16. Check Out
+```
+POST /checkOut/{employeeId}
+```
+**Headers:** `Authorization: Bearer <token>`
+**Body:** None
+
+### 17. Monthly Attendance
+```
+GET /monthlyAttendance/{employeeId}?month=8&year=2026
+```
+**Headers:** `Authorization: Bearer <token>`
+**Body:** None
+**Query Params:** `month`, `year` (pass them in the URL as shown above)
+
+---
+
+## 🌴 LEAVE APIs
+
+### 18. Apply Leave
+```
+POST /applyLeave/{employeeId}
+```
+**Headers:** `Authorization: Bearer <token>`
+**Body (JSON):**
+```json
+{
+  "leaveType": "CASUAL",
+  "startDate": "2026-08-20",
+  "endDate": "2026-08-22",
+  "reason": "Family function"
+}
+```
+> `leaveType` only accepts: `CASUAL`, `SICK`, `PAID`
+
+### 19. Manager Approve
+```
+PUT /leaves/{leaveId}/managerApprove/{managerId}
+```
+**Headers:** `Authorization: Bearer <MANAGER token>`
+**Body:** None
+
+### 20. HR Approve
+```
+PUT /leaves/{leaveId}/hrApprove/{hrId}
+```
+**Headers:** `Authorization: Bearer <HR token>`
+**Body:** None
+
+### 21. Reject Leave
+```
+PUT /rejectLeave/{leaveId}
+```
+**Headers:** `Authorization: Bearer <MANAGER/HR token>`
+**Body (JSON):**
+```json
+{
+  "rejectionReason": "Insufficient staff during this period"
+}
+```
+
+### 22. Leave History
+```
+GET /leaveHistory/{employeeId}
+```
+**Headers:** `Authorization: Bearer <token>`
+**Body:** None
+
+### 23. Pending Approvals For Manager
+```
+GET /pendingApprovals/{managerId}
+```
+**Headers:** `Authorization: Bearer <MANAGER token>`
+**Body:** None
+
+---
+
+## 💰 PAYROLL APIs
+
+### 24. Generate Payroll
+```
+POST /payroll/generate/{employeeId}?month=8&year=2026
+```
+**Headers:** `Authorization: Bearer <ADMIN token>`
+**Body:** None
+**Query Params:** `month`, `year`
+
+### 25. Get Payslip
+```
+GET /payroll/payslip/{employeeId}?month=8&year=2026
+```
+**Headers:** `Authorization: Bearer <token>`
+**Body:** None
+**Query Params:** `month`, `year`
+
+### 26. Payroll History
+```
+GET /payroll/history/{employeeId}
+```
+**Headers:** `Authorization: Bearer <token>`
+**Body:** None
+
+---
+
+## 📋 Quick Summary
+
+| Needs a JSON Body | No Body Needed |
+|---|---|
+| Register, Login, Change Role, Create/Update Department, Create/Update Employee, Apply Leave, Reject Leave | All other GET/DELETE endpoints + check-in, check-out, and approval endpoints |
+
+---
+
+## Suggested Testing Order
+
+1. Log in as ADMIN (a default admin account is created automatically on first run)
+2. Create a Department → note its `id`
+3. Create an Employee using that `departmentId` → note the `empId`
+4. Register + log in as that employee → get their JWT
+5. Add the token to Postman's Authorization tab (`Bearer Token`) for all further requests
+6. Test Attendance, Leave, and Payroll flows using this setup
+
+
+
 ## Built By
 
 Manish Yadav
